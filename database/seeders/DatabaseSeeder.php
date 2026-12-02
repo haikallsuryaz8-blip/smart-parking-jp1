@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $admin = User::create([
             'username' => 'admin',
-            'nama_lengkap' => 'Haikal Administrator',
+            'nama_lengkap' => 'Administrator Sistem',
             'password' => Hash::make('admin123'),
             'role' => 'admin',
             'status_aktif' => true,
@@ -50,7 +50,7 @@ class DatabaseSeeder extends Seeder
         Kendaraan::create([
             'plat_nomor' => 'B 1246 JP',
             'jenis_kendaraan' => 'Motor',
-            'pemilik' => 'Haikal Suryadarmansyah (XII RPL)',
+            'pemilik' => 'Siswa RPL (Member)',
             'is_member' => true,
             'masa_berlaku_member' => now()->addMonths(6)->toDateString(),
         ]);
