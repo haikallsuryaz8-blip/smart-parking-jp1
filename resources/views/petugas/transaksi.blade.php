@@ -46,7 +46,17 @@
             @endforeach
         </div>
 
-        <h3 class="text-sm font-bold text-slate-900 mb-3">Kendaraan Sedang Parkir (Gate Out)</h3>
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Kendaraan Sedang Parkir (Gate Out)</h3>
+            <button type="button" onclick="toggleQrScanner()" id="btnScanCam" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-camera"></i><span>Nyalakan Kamera (Scan QR)</span>
+            </button>
+        </div>
+
+        <div id="qrReaderWrap" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-emerald-200">
+            <div id="qr-reader" class="w-full max-w-xs mx-auto rounded-lg overflow-hidden"></div>
+            <p id="qrStatus" class="text-center text-xs text-slate-500 mt-2">Arahkan kamera ke QR Code struk parkir...</p>
+        </div>
         <div class="overflow-x-auto">
             <table class="w-full text-xs text-left">
                 <thead class="bg-slate-50 text-slate-500 uppercase">
@@ -54,13 +64,13 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($parkirAktif as $p)
-                    <tr>
+                    <tr data-karcis="{{ $p->kode_karcis }}" data-plat="{{ $p->plat_nomor }}">
                         <td class="p-3 font-mono text-[11px]">{{ $p->kode_karcis }}</td>
                         <td class="p-3 font-mono font-bold">{{ $p->plat_nomor }} <span class="text-slate-400 font-normal">({{ $p->jenis_kendaraan }})</span></td>
                         <td class="p-3">{{ $p->area->nama_area ?? '-' }}</td>
                         <td class="p-3">{{ $p->waktu_masuk->format('d/m H:i') }}</td>
                         <td class="p-3 flex items-center gap-2">
-                            <form action="{{ route('petugas.gate_out', $p) }}" method="POST">
+                            <form id="gateout-{{ $p->kode_karcis }}" action="{{ route('petugas.gate_out', $p) }}" method="POST">
                                 @csrf
                                 <button class="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg font-semibold">Gate Out</button>
                             </form>
@@ -99,4 +109,45 @@
         </table>
     </div>
 </div>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+    let html5QrCode = null;
+    let scannerRunning = false;
+
+    function toggleQrScanner() {
+        const wrap = document.getElementById('qrReaderWrap');
+        const btn = document.getElementById('btnScanCam');
+        if (scannerRunning) {
+            html5QrCode.stop().then(() => {
+                scannerRunning = false;
+                wrap.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-camera"></i><span>Nyalakan Kamera (Scan QR)</span>';
+            });
+            return;
+        }
+        wrap.classList.remove('hidden');
+        btn.innerHTML = '<i class="fa-solid fa-stop"></i><span>Tutup Kamera</span>';
+        html5QrCode = new Html5Qrcode("qr-reader");
+        html5QrCode.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            (decodedText) => {
+                const kode = decodedText.split('|')[0].trim();
+                const form = document.getElementById('gateout-' + kode);
+                if (form) {
+                    document.getElementById('qrStatus').innerText = 'Karcis ditemukan: ' + kode + ' — memproses Gate Out...';
+                    html5QrCode.stop().then(() => form.submit());
+                } else {
+                    document.getElementById('qrStatus').innerText = 'Karcis ' + kode + ' tidak ditemukan di daftar parkir aktif.';
+                }
+            },
+            () => {}
+        ).then(() => {
+            scannerRunning = true;
+        }).catch(err => {
+            document.getElementById('qrStatus').innerText = 'Kamera tidak dapat diakses: ' + err;
+        });
+    }
+</script>
 @endsection
