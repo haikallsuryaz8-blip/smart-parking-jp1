@@ -26,6 +26,13 @@ if ($uri !== '' && file_exists($publicFile) && !is_dir($publicFile)) {
     }
 }
 
+// Ensure writable /tmp directories for Laravel on Vercel
+foreach (['/tmp/views', '/tmp/storage/framework/views', '/tmp/storage/framework/cache', '/tmp/storage/logs'] as $dir) {
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0755, true);
+    }
+}
+
 // Copy seeded SQLite database to writable /tmp on cold start
 $tmpDb = '/tmp/database.sqlite';
 $srcDb = __DIR__ . '/../database/database.sqlite';
