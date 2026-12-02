@@ -41,8 +41,12 @@ if (!file_exists($tmpDb) && file_exists($srcDb)) {
 }
 
 // Forward DATABASE_URL into individual DB_* env vars for Laravel pgsql
-$dbUrl = getenv('DATABASE_URL') ?: ($_SERVER['DATABASE_URL'] ?? ($_ENV['DATABASE_URL'] ?? ''));
+$dbUrl = trim(getenv('DATABASE_URL') ?: ($_SERVER['DATABASE_URL'] ?? ($_ENV['DATABASE_URL'] ?? '')), " \t\n\r\0\x0B\"'_");
 if ($dbUrl) {
+    $dbUrl = str_replace('sslmode=require_', 'sslmode=require', $dbUrl);
+    putenv("DATABASE_URL=$dbUrl");
+    $_ENV['DATABASE_URL'] = $dbUrl;
+    $_SERVER['DATABASE_URL'] = $dbUrl;
     $parts = parse_url($dbUrl);
     if ($parts && isset($parts['host'])) {
         $map = [
@@ -52,6 +56,7 @@ if ($dbUrl) {
             'DB_DATABASE' => ltrim($parts['path'] ?? '', '/'),
             'DB_USERNAME' => $parts['user'] ?? '',
             'DB_PASSWORD' => $parts['pass'] ?? '',
+            'DB_SSLMODE' => 'require',
         ];
         foreach ($map as $k => $v) {
             putenv("$k=$v");
