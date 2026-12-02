@@ -12,11 +12,12 @@
     <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
             <thead class="bg-slate-50 text-slate-500 uppercase">
-                <tr><th class="p-3">Waktu</th><th class="p-3">User</th><th class="p-3">Aktivitas</th></tr>
+                <tr><th class="p-3 text-center">No</th><th class="p-3">Waktu</th><th class="p-3">User</th><th class="p-3">Aktivitas</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
                 @foreach($logs as $l)
                 <tr>
+                    <td class="p-3 text-center font-mono font-bold text-slate-400 align-top">#{{ $l->id }}</td>
                     <td class="p-3 text-slate-500 whitespace-nowrap align-top">{{ $l->waktu_aktivitas->format('d/m/Y H:i:s') }}</td>
                     <td class="p-3 font-semibold align-top">{{ $l->user->nama_lengkap ?? 'System' }}</td>
                     <td class="p-3 align-top">
