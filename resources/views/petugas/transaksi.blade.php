@@ -118,6 +118,7 @@
 <script>
     let html5QrCode = null;
     let scannerRunning = false;
+    let qrSubmitting = false;
 
     function toggleQrScanner() {
         const wrap = document.getElementById('qrReaderWrap');
@@ -137,11 +138,13 @@
             { facingMode: "environment" },
             { fps: 10, qrbox: { width: 220, height: 220 } },
             (decodedText) => {
+                if (qrSubmitting) return;
                 const kode = decodedText.split('|')[0].trim();
                 const form = document.getElementById('gateout-' + kode);
                 if (form) {
+                    qrSubmitting = true;
                     document.getElementById('qrStatus').innerText = 'Karcis ditemukan: ' + kode + ' — memproses Gate Out...';
-                    html5QrCode.stop().then(() => form.submit());
+                    html5QrCode.stop().finally(() => form.submit());
                 } else {
                     document.getElementById('qrStatus').innerText = 'Karcis ' + kode + ' tidak ditemukan di daftar parkir aktif.';
                 }
