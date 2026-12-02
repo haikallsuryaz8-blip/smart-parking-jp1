@@ -1,0 +1,49 @@
+@extends('layouts.app')
+@section('title', 'CRUD Tarif Parkir')
+@section('content')
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="bg-white p-5 rounded-2xl border border-slate-200 h-fit">
+        <h3 class="text-sm font-bold text-slate-900 mb-4">Tambah Tarif Parkir</h3>
+        <form action="{{ route('admin.tarif.store') }}" method="POST" class="space-y-3 text-xs">
+            @csrf
+            <div>
+                <label class="block font-semibold text-slate-600 mb-1">Jenis Kendaraan</label>
+                <input type="text" name="jenis_kendaraan" required placeholder="Motor / Mobil / Truk" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+                <label class="block font-semibold text-slate-600 mb-1">Tarif Per Jam (Rp)</label>
+                <input type="number" name="tarif_per_jam" required min="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <div>
+                <label class="block font-semibold text-slate-600 mb-1">Keterangan</label>
+                <input type="text" name="keterangan" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl">Simpan Tarif</button>
+        </form>
+    </div>
+
+    <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 overflow-x-auto">
+        <h3 class="text-sm font-bold text-slate-900 mb-4">Daftar Tarif Parkir</h3>
+        <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 text-slate-500 uppercase">
+                <tr><th class="p-3">Jenis Kendaraan</th><th class="p-3">Tarif / Jam</th><th class="p-3">Keterangan</th><th class="p-3">Aksi</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                @foreach($tarifs as $t)
+                <tr>
+                    <td class="p-3 font-semibold">{{ $t->jenis_kendaraan }}</td>
+                    <td class="p-3 font-bold text-emerald-700">Rp {{ number_format($t->tarif_per_jam, 0, ',', '.') }}</td>
+                    <td class="p-3 text-slate-500">{{ $t->keterangan ?? '-' }}</td>
+                    <td class="p-3">
+                        <form action="{{ route('admin.tarif.destroy', $t) }}" method="POST" onsubmit="return confirm('Hapus tarif ini?')">
+                            @csrf @method('DELETE')
+                            <button class="text-rose-600 hover:underline font-semibold">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+</div>
+@endsection
