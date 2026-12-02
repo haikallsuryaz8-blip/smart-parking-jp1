@@ -56,8 +56,15 @@
                         <i class="fa-solid fa-clock-rotate-left w-4 text-center"></i><span>Log Aktivitas</span>
                     </a>
                 @elseif(auth()->user()->role === 'petugas')
+                    <div class="px-3 pt-2 pb-1 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Navigasi Utama</div>
+                    <a href="{{ route('petugas.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('petugas.dashboard') ? 'bg-emerald-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-900' }}">
+                        <i class="fa-solid fa-gauge-high w-4 text-center"></i><span>Dashboard Kasir</span>
+                    </a>
                     <a href="{{ route('petugas.transaksi') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('petugas.transaksi') ? 'bg-emerald-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-900' }}">
-                        <i class="fa-solid fa-ticket w-4 text-center"></i><span>Transaksi & Gate</span>
+                        <i class="fa-solid fa-cash-register w-4 text-center"></i><span>Transaksi Masuk & Keluar</span>
+                    </a>
+                    <a href="{{ route('petugas.slot') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('petugas.slot') ? 'bg-emerald-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-900' }}">
+                        <i class="fa-solid fa-square-parking w-4 text-center"></i><span>Status Slot Parkir</span>
                     </a>
                 @elseif(auth()->user()->role === 'owner')
                     <a href="{{ route('owner.rekap') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('owner.rekap') ? 'bg-emerald-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-900' }}">

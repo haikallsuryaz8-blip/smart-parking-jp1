@@ -12,6 +12,22 @@ use App\Models\LogAktivitas;
 
 class PetugasController extends Controller
 {
+    public function dashboard()
+    {
+        $parkirAktif = TransaksiParkir::where('status', 'MASUK')->count();
+        $selesaiHariIni = TransaksiParkir::where('status', 'KELUAR')->whereDate('waktu_keluar', today())->count();
+        $pendapatanHariIni = TransaksiParkir::where('status', 'KELUAR')->whereDate('waktu_keluar', today())->sum('total_bayar');
+        $areas = AreaParkir::all();
+        return view('petugas.dashboard', compact('parkirAktif', 'selesaiHariIni', 'pendapatanHariIni', 'areas'));
+    }
+
+    public function slot()
+    {
+        $areas = AreaParkir::all();
+        $parkirAktif = TransaksiParkir::with('area')->where('status', 'MASUK')->orderByDesc('id')->get();
+        return view('petugas.slot', compact('areas', 'parkirAktif'));
+    }
+
     public function transaksi()
     {
         $areas = AreaParkir::all();

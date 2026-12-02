@@ -38,6 +38,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 Route::middleware(['auth', 'role:petugas'])->prefix('petugas')->name('petugas.')->group(function () {
     Route::get('/', [PetugasController::class, 'transaksi'])->name('transaksi');
+    Route::get('/dashboard', [PetugasController::class, 'dashboard'])->name('dashboard');
+    Route::get('/slot', [PetugasController::class, 'slot'])->name('slot');
     Route::post('/gate-in', [PetugasController::class, 'gateIn'])->name('gate_in');
     Route::post('/gate-out/{transaksi}', [PetugasController::class, 'gateOut'])->name('gate_out');
     Route::get('/struk/{transaksi}', [PetugasController::class, 'struk'])->name('struk');
