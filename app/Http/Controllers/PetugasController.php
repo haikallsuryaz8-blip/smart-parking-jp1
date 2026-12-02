@@ -49,9 +49,11 @@ class PetugasController extends Controller
     public function gateIn(Request $request)
     {
         $data = $request->validate([
-            'plat_nomor' => 'required|string',
+            'plat_nomor' => ['required', 'string', 'regex:/^[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{1,3}$/i'],
             'id_tarif' => 'required|exists:tarif_parkir,id',
             'id_area' => 'required|exists:area_parkir,id',
+        ], [
+            'plat_nomor.regex' => 'Format Plat Nomor tidak valid! Gunakan format resmi Indonesia (Contoh: B 1234 ABC).',
         ]);
 
         $plat = strtoupper(trim($data['plat_nomor']));

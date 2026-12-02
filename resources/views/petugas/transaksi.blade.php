@@ -10,7 +10,11 @@
             @csrf
             <div>
                 <label class="block font-semibold text-slate-600 mb-1">Nomor Polisi (Plat Nomor)</label>
-                <input type="text" name="plat_nomor" required placeholder="B 1234 ABC" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-base font-mono font-bold uppercase text-center">
+                <input type="text" name="plat_nomor" required placeholder="B 1234 ABC"
+                    pattern="^[A-Za-z]{1,2}\s?[0-9]{1,4}\s?[A-Za-z]{1,3}$"
+                    title="Format resmi Indonesia: Kode Wilayah (1-2 huruf) + Angka (1-4 digit) + Huruf Seri (1-3 huruf). Contoh: B 1234 ABC"
+                    class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-base font-mono font-bold uppercase text-center">
+                <p class="text-[10px] text-slate-400 mt-1 text-center">Format resmi: Kode Wilayah + Angka + Huruf Seri (Contoh: B 1234 ABC)</p>
             </div>
             <div>
                 <label class="block font-semibold text-slate-600 mb-1">Kategori / Tarif</label>
