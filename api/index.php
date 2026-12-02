@@ -40,4 +40,25 @@ if (!file_exists($tmpDb) && file_exists($srcDb)) {
     copy($srcDb, $tmpDb);
 }
 
+// Forward DATABASE_URL into individual DB_* env vars for Laravel pgsql
+$dbUrl = getenv('DATABASE_URL') ?: ($_SERVER['DATABASE_URL'] ?? ($_ENV['DATABASE_URL'] ?? ''));
+if ($dbUrl) {
+    $parts = parse_url($dbUrl);
+    if ($parts && isset($parts['host'])) {
+        $map = [
+            'DB_CONNECTION' => 'pgsql',
+            'DB_HOST' => $parts['host'],
+            'DB_PORT' => (string) ($parts['port'] ?? 5432),
+            'DB_DATABASE' => ltrim($parts['path'] ?? '', '/'),
+            'DB_USERNAME' => $parts['user'] ?? '',
+            'DB_PASSWORD' => $parts['pass'] ?? '',
+        ];
+        foreach ($map as $k => $v) {
+            putenv("$k=$v");
+            $_ENV[$k] = $v;
+            $_SERVER[$k] = $v;
+        }
+    }
+}
+
 require __DIR__ . '/../public/index.php';
