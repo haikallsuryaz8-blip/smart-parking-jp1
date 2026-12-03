@@ -187,11 +187,13 @@ class AdminController extends Controller
     public function updateKendaraan(Request $request, Kendaraan $kendaraan)
     {
         $data = $request->validate([
+            'plat_nomor' => 'required|string|unique:kendaraan,plat_nomor,' . $kendaraan->id,
             'jenis_kendaraan' => 'required|string',
             'pemilik' => 'nullable|string',
             'is_member' => 'nullable|boolean',
             'masa_berlaku_member' => 'nullable|date',
         ]);
+        $data['plat_nomor'] = strtoupper(trim($data['plat_nomor']));
         $data['is_member'] = $request->boolean('is_member');
         $kendaraan->update($data);
         $this->log("Memperbarui data kendaraan: {$kendaraan->plat_nomor}");
