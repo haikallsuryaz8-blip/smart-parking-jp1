@@ -55,14 +55,13 @@
                     <td class="p-3">
                         <div class="flex items-center gap-3">
                             <button type="button"
-                                onclick='openEditKendaraan(@json([
-                                    "id" => $k->id,
-                                    "plat_nomor" => $k->plat_nomor,
-                                    "jenis_kendaraan" => $k->jenis_kendaraan,
-                                    "pemilik" => $k->pemilik ?? "",
-                                    "is_member" => (bool) $k->is_member,
-                                    "masa_berlaku_member" => $k->masa_berlaku_member ? $k->masa_berlaku_member->format("Y-m-d") : ""
-                                ]))'
+                                data-id="{{ $k->id }}"
+                                data-plat="{{ $k->plat_nomor }}"
+                                data-jenis="{{ $k->jenis_kendaraan }}"
+                                data-pemilik="{{ $k->pemilik ?? '' }}"
+                                data-member="{{ $k->is_member ? '1' : '0' }}"
+                                data-masa="{{ $k->masa_berlaku_member ? $k->masa_berlaku_member->format('Y-m-d') : '' }}"
+                                onclick="openEditKendaraan(this)"
                                 class="text-indigo-600 hover:underline font-semibold">Edit</button>
                             <form action="{{ route('admin.kendaraan.destroy', $k) }}" method="POST" onsubmit="return confirm('Hapus kendaraan ini?')">
                                 @csrf @method('DELETE')
@@ -119,14 +118,14 @@
 </div>
 
 <script>
-    function openEditKendaraan(data) {
+    function openEditKendaraan(btn) {
         const form = document.getElementById('formEditKendaraan');
-        form.action = "{{ url('/admin/kendaraan') }}/" + data.id;
-        document.getElementById('edit_plat_nomor').value = data.plat_nomor || '';
-        document.getElementById('edit_jenis_kendaraan').value = data.jenis_kendaraan || 'Motor';
-        document.getElementById('edit_pemilik').value = data.pemilik || '';
-        document.getElementById('edit_is_member').checked = !!data.is_member;
-        document.getElementById('edit_masa_berlaku_member').value = data.masa_berlaku_member || '';
+        form.action = "{{ url('/admin/kendaraan') }}/" + btn.dataset.id;
+        document.getElementById('edit_plat_nomor').value = btn.dataset.plat || '';
+        document.getElementById('edit_jenis_kendaraan').value = btn.dataset.jenis || 'Motor';
+        document.getElementById('edit_pemilik').value = btn.dataset.pemilik || '';
+        document.getElementById('edit_is_member').checked = btn.dataset.member === '1';
+        document.getElementById('edit_masa_berlaku_member').value = btn.dataset.masa || '';
         document.getElementById('modalEditKendaraan').classList.remove('hidden');
     }
 

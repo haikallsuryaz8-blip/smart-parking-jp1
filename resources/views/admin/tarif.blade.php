@@ -37,12 +37,11 @@
                     <td class="p-3">
                         <div class="flex items-center gap-3">
                             <button type="button"
-                                onclick='openEditTarif(@json([
-                                    "id" => $t->id,
-                                    "jenis_kendaraan" => $t->jenis_kendaraan,
-                                    "tarif_per_jam" => $t->tarif_per_jam,
-                                    "keterangan" => $t->keterangan ?? ""
-                                ]))'
+                                data-id="{{ $t->id }}"
+                                data-jenis="{{ $t->jenis_kendaraan }}"
+                                data-tarif="{{ $t->tarif_per_jam }}"
+                                data-keterangan="{{ $t->keterangan ?? '' }}"
+                                onclick="openEditTarif(this)"
                                 class="text-indigo-600 hover:underline font-semibold">Edit</button>
                             <form action="{{ route('admin.tarif.destroy', $t) }}" method="POST" onsubmit="return confirm('Hapus tarif ini?')">
                                 @csrf @method('DELETE')
@@ -88,11 +87,11 @@
 </div>
 
 <script>
-    function openEditTarif(data) {
-        document.getElementById('formEditTarif').action = "{{ url('/admin/tarif') }}/" + data.id;
-        document.getElementById('edit_jenis_kendaraan_tarif').value = data.jenis_kendaraan || '';
-        document.getElementById('edit_tarif_per_jam').value = data.tarif_per_jam ?? 0;
-        document.getElementById('edit_keterangan_tarif').value = data.keterangan || '';
+    function openEditTarif(btn) {
+        document.getElementById('formEditTarif').action = "{{ url('/admin/tarif') }}/" + btn.dataset.id;
+        document.getElementById('edit_jenis_kendaraan_tarif').value = btn.dataset.jenis || '';
+        document.getElementById('edit_tarif_per_jam').value = btn.dataset.tarif ?? 0;
+        document.getElementById('edit_keterangan_tarif').value = btn.dataset.keterangan || '';
         document.getElementById('modalEditTarif').classList.remove('hidden');
     }
     function closeEditTarif() {

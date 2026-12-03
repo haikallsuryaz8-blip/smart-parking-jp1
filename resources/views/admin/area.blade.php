@@ -33,11 +33,10 @@
                     <td class="p-3">
                         <div class="flex items-center gap-3">
                             <button type="button"
-                                onclick='openEditArea(@json([
-                                    "id" => $a->id,
-                                    "nama_area" => $a->nama_area,
-                                    "kapasitas" => $a->kapasitas
-                                ]))'
+                                data-id="{{ $a->id }}"
+                                data-nama="{{ $a->nama_area }}"
+                                data-kapasitas="{{ $a->kapasitas }}"
+                                onclick="openEditArea(this)"
                                 class="text-indigo-600 hover:underline font-semibold">Edit</button>
                             <form action="{{ route('admin.area.destroy', $a) }}" method="POST" onsubmit="return confirm('Hapus area ini?')">
                                 @csrf @method('DELETE')
@@ -79,10 +78,10 @@
 </div>
 
 <script>
-    function openEditArea(data) {
-        document.getElementById('formEditArea').action = "{{ url('/admin/area') }}/" + data.id;
-        document.getElementById('edit_nama_area').value = data.nama_area || '';
-        document.getElementById('edit_kapasitas').value = data.kapasitas ?? 1;
+    function openEditArea(btn) {
+        document.getElementById('formEditArea').action = "{{ url('/admin/area') }}/" + btn.dataset.id;
+        document.getElementById('edit_nama_area').value = btn.dataset.nama || '';
+        document.getElementById('edit_kapasitas').value = btn.dataset.kapasitas ?? 1;
         document.getElementById('modalEditArea').classList.remove('hidden');
     }
     function closeEditArea() {

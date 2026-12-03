@@ -45,12 +45,11 @@
                     <td class="p-3">
                         <div class="flex items-center gap-3">
                             <button type="button"
-                                onclick='openEditUser(@json([
-                                    "id" => $u->id,
-                                    "username" => $u->username,
-                                    "nama_lengkap" => $u->nama_lengkap,
-                                    "role" => $u->role
-                                ]))'
+                                data-id="{{ $u->id }}"
+                                data-username="{{ $u->username }}"
+                                data-nama="{{ $u->nama_lengkap }}"
+                                data-role="{{ $u->role }}"
+                                onclick="openEditUser(this)"
                                 class="text-indigo-600 hover:underline font-semibold">Edit</button>
                             @if($u->id !== auth()->id())
                             <form action="{{ route('admin.users.destroy', $u) }}" method="POST" onsubmit="return confirm('Hapus user ini?')">
@@ -106,11 +105,11 @@
 </div>
 
 <script>
-    function openEditUser(data) {
-        document.getElementById('formEditUser').action = "{{ url('/admin/users') }}/" + data.id;
-        document.getElementById('edit_username').value = data.username || '';
-        document.getElementById('edit_nama_lengkap').value = data.nama_lengkap || '';
-        document.getElementById('edit_role').value = data.role || 'petugas';
+    function openEditUser(btn) {
+        document.getElementById('formEditUser').action = "{{ url('/admin/users') }}/" + btn.dataset.id;
+        document.getElementById('edit_username').value = btn.dataset.username || '';
+        document.getElementById('edit_nama_lengkap').value = btn.dataset.nama || '';
+        document.getElementById('edit_role').value = btn.dataset.role || 'petugas';
         document.getElementById('modalEditUser').classList.remove('hidden');
     }
     function closeEditUser() {
